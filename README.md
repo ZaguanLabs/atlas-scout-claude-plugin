@@ -57,7 +57,11 @@ See [SETUP.md](SETUP.md) for troubleshooting and removal instructions.
 - Bounded advisory `PreToolUse` context when `Grep` or Bash `rg`/`grep` searches target code identifiers
 - Eager discovery metadata for the three navigation entry points
 
-The hooks add human-readable capability context only. The `UserPromptSubmit` reminder appears on
+The startup hook shows an available Bit Lantern update once per release. The background check
+fetches signed release metadata. Set `BITLANTERN_UPDATE_CHECK=0` in the environment that
+launches Claude Code to disable checks and notices.
+
+The `UserPromptSubmit` reminder appears on
 the first prompt and every fifth prompt after, only in indexed workspaces and never twice for a turn
 that already received the identifier-search notice. The `PreToolUse` hook locally examines the
 current `Grep` pattern or Bash command, stays silent for non-identifier searches and unindexed

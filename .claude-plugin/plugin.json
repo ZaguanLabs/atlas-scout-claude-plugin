@@ -1,7 +1,7 @@
 {
   "name": "bitlantern",
   "displayName": "Bit Lantern",
-  "version": "1.0.0-preview.31",
+  "version": "1.0.0-preview.32",
   "description": "Local, read-only structural code navigation for Claude Code",
   "author": {
     "name": "Zaguán Labs",

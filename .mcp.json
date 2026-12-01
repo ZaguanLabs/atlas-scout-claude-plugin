@@ -4,6 +4,7 @@
       "type": "stdio",
       "command": "bitlantern",
       "args": ["mcp"],
+      "env": { "BITLANTERN_UPDATE_CHECK": "0" },
       "alwaysLoad": true
     }
   }
