@@ -14,14 +14,14 @@ does not download or install the runtime, run repository code, or send source co
 - An unmanaged or organization-approved workstation that permits the Bit Lantern preview
 
 Bit Lantern previews for macOS and Windows do not yet carry Apple or Microsoft publisher
-signatures. Review the [installation and platform-safety documentation](https://atlasscout.dev/docs)
+signatures. Review the [installation and platform-safety documentation](https://bit-lantern.dev/docs)
 before installing the runtime. Do not weaken operating-system or organization security controls.
 
 ## Setup
 
 Install and verify the Bit Lantern runtime first. The supported installer is published at
-<https://atlasscout.dev/install.sh>; signed release metadata, checksums, provenance, and manual
-verification guidance are linked from <https://atlasscout.dev/docs>.
+<https://bit-lantern.dev/install.sh>; signed release metadata, checksums, provenance, and manual
+verification guidance are linked from <https://bit-lantern.dev/docs>.
 
 ```bash
 bitlantern --version
@@ -59,7 +59,8 @@ See [SETUP.md](SETUP.md) for troubleshooting and removal instructions.
 
 The startup hook shows an available Bit Lantern update once per release. The background check
 fetches signed release metadata. Set `BITLANTERN_UPDATE_CHECK=0` in the environment that
-launches Claude Code to disable checks and notices.
+launches Claude Code to disable checks and notices. Set `BITLANTERN_PRO_NOTICE=0` to disable
+one-time Pro/trial lifecycle notices.
 
 The `UserPromptSubmit` reminder appears on
 the first prompt and every fifth prompt after, only in indexed workspaces and never twice for a turn
@@ -71,13 +72,38 @@ contain only the sanitized session identifier and are removed by the operating s
 temporary storage lifecycle. Bit Lantern's MCP tools are annotated as read-only, non-destructive,
 idempotent, and closed-world.
 
+## Free and Pro
+
+Bit Lantern Free is permanent, local, and accountless, exposing 6 core lookup and one-hop tools
+(`symbol_schema`, `symbol_search`, `symbol_outline`, `symbol_resolve`, `symbol_references`, and
+`semantic_anchor_search`).
+
+**Bit Lantern Pro** uses the same local index and unlocks 8 connected-understanding tools (14
+total):
+
+- **`fast_context`** — one-shot ranked file/test shortlist and exact read ranges for broad tasks
+- **`edit_impact`** — bounded incoming change impact and likely affected tests
+- **`symbol_trace`**, **`symbol_path`**, **`symbol_graph`** — multi-hop call chains, shortest paths, and dependency neighborhoods
+- **`symbol_architecture`** — scoped modules, cross-file edges, hotspots, boundaries, and bounded cycles
+- **`symbol_related`**, **`symbol_query`** — explainable structural neighbors and structured symbol filtering
+
+Try all 14 tools free for **14 days with no credit card**—and zero reindexing:
+
+```bash
+bitlantern license trial
+```
+
+Already have Pro? Run `bitlantern license activate`. Start a new Claude Code session afterward so
+all 14 tools load. Plans, offline licensing, and perpetual fallback details are at
+<https://bit-lantern.dev/pricing>.
+
 ## Example prompts
 
-1. `Find the definition of reconcile_workspace and show me its exact source range.`
-2. `Which functions call SymbolStore::replace_snapshot, and where are those calls?`
-3. `Trace the static path from the MCP symbol_search handler to the SQLite query.`
-4. `Summarize the indexed module architecture and the strongest cross-module dependencies.`
-5. `Estimate the bounded edit impact of changing this public function and identify likely tests.`
+1. *(Free)* `Find the definition of reconcile_workspace and show me its exact source range.`
+2. *(Free)* `Which functions call SymbolStore::replace_snapshot, and where are those calls?`
+3. *(Pro)* `Trace the static path from the MCP symbol_search handler to the SQLite query.`
+4. *(Pro)* `Summarize the indexed module architecture and the strongest cross-module dependencies.`
+5. *(Pro)* `Estimate the bounded edit impact of changing this public function and identify likely tests.`
 
 Results are bounded by the languages and relationships present in the local index. Claude should
 check the returned health, coverage, trust, and truncation metadata before treating an empty result
@@ -99,13 +125,13 @@ installations may perform asynchronous license refreshes as described in the pri
 
 The Bit Lantern privacy policy describes local indexing, data sent to the connected coding agent,
 optional account and licensing data, storage, retention, third-party processing, and contact
-details: <https://atlasscout.dev/legal/privacy>.
+details: <https://bit-lantern.dev/legal/privacy>.
 
 Privacy questions and requests: <release@atlasscout.dev>.
 
 ## Support and security
 
-- Documentation: <https://atlasscout.dev/docs>
+- Documentation: <https://bit-lantern.dev/docs>
 - Support: <support@atlasscout.dev>
 - Security reports: <support@atlasscout.dev>
 - Security process: [SECURITY.md](SECURITY.md)

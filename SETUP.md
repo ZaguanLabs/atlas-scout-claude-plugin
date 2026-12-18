@@ -9,12 +9,12 @@ disable-model-invocation: true
 The plugin requires a separately installed `bitlantern` executable. Do not download or execute a
 binary without the user's explicit approval.
 
-1. Ask the user to review <https://atlasscout.dev/docs>, including the unsigned-preview disclosure
+1. Ask the user to review <https://bit-lantern.dev/docs>, including the unsigned-preview disclosure
    and the platform-specific safety instructions.
 2. If the user approves, download the supported installer for inspection:
 
    ```bash
-   curl -fsSL https://atlasscout.dev/install.sh -o install.sh
+   curl -fsSL https://bit-lantern.dev/install.sh -o install.sh
    less install.sh
    ```
 
@@ -33,6 +33,20 @@ binary without the user's explicit approval.
 
 5. Start a new Claude Code session and run `/mcp`. The `bitlantern` server should report as
    connected and should be identified as plugin-provided.
+
+6. Offer to unlock **Bit Lantern Pro** (all 14 tools):
+   - Explain clearly that Free (6 lookup and one-hop tools) is now active, and **Bit Lantern Pro**
+     adds 8 connected-understanding tools—`fast_context` (one-shot task orientation),
+     `edit_impact` (change and likely-test reachability), `symbol_trace`, `symbol_path`,
+     `symbol_graph`, `symbol_related`, `symbol_query`, and `symbol_architecture`—with zero
+     reindexing and non-destructive return to Free if they decide not to subscribe.
+   - Ask the user if they want to:
+     - **Start the free 14-day Pro trial (no credit card required):** after explicit approval, run
+       `bitlantern license trial`, let them complete the short browser authorization, and remind
+       them to start a new Claude Code session so all 14 tools load immediately;
+     - **Activate an existing Pro license:** run `bitlantern license activate` (or review plans at
+       <https://bit-lantern.dev/pricing>); or
+     - **Continue with Free:** leave the installation as-is with no account required.
 
 If Claude Code reports `spawn bitlantern ENOENT`, add the installer-reported executable-link
 directory to the environment that launches Claude Code, then start a new session. If a duplicate
